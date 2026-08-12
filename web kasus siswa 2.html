@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekapan Kasus Siswa & Poin</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(145deg, #f5f9ff 0%, #e6edf7 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border-radius: 40px;
+      padding: 30px 30px 40px;
+      box-shadow: 0 20px 40px rgba(0, 20, 40, 0.2), 0 6px 12px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      border-bottom: 3px solid rgba(26, 86, 148, 0.2);
+      padding-bottom: 18px;
+    }
+    h1 i {
+      color: #1f6390;
+      background: #d7e6f5;
+      padding: 12px;
+      border-radius: 30px;
+      font-size: 1.6rem;
+      width: 56px;
+      text-align: center;
+    }
+    .subtitle {
+      color: #1f4970;
+      margin-bottom: 22px;
+      font-weight: 400;
+      font-size: 0.95rem;
+      background: #d9e6f5b0;
+      display: inline-block;
+      padding: 6px 24px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid #b5cee9;
+    }
+    .poin-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 30px;
+      background: #eef4fc;
+      border-radius: 60px;
+      padding: 12px 28px;
+      margin-bottom: 24px;
+      border: 1px solid #c2d9ef;
+      box-shadow: inset 0 1px 4px rgba(255,255,255,0.8);
+    }
+    .poin-badge span {
+      font-weight: 500;
+      color: #10344e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .poin-badge i {
+      width: 24px;
+      color: #1e6b9b;
+    }
+    .poin-badge strong {
+      background: #1a4b70;
+      color: white;
+      padding: 0 16px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      line-height: 26px;
+      margin-left: 4px;
+    }
+    .form-area {
+      background: white;
+      padding: 22px 28px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px 14px;
+      margin-bottom: 28px;
+      border: 1px solid #d3e2f5;
+    }
+    .form-group {
+      flex: 1 0 140px;
+      min-width: 130px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #2d5d83;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid #cbddee;
+      border-radius: 40px;
+      font-size: 0.92rem;
+      background: #fafdff;
+      transition: 0.15s;
+      outline: none;
+      font-weight: 500;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: #1f7cb0;
+      box-shadow: 0 0 0 4px rgba(31, 124, 176, 0.15);
+      background: white;
+    }
+    .form-group input[type="date"] {
+      cursor: pointer;
+    }
+    .btn {
+      background: #1a5e89;
+      border: none;
+      color: white;
+      padding: 11px 26px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid #13628f;
+      box-shadow: 0 4px 8px rgba(0, 40, 70, 0.1);
+      flex: 0 0 auto;
+    }
+    .btn:hover {
+      background: #0e4c73;
+      transform: scale(0.97);
+      box-shadow: 0 2px 6px rgba(0, 30, 60, 0.2);
+    }
+    .btn i {
+      font-size: 1rem;
+    }
+    .btn-danger {
+      background: #b13e4b;
+      border-color: #9f3541;
+    }
+    .btn-danger:hover {
+      background: #922f3b;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #1a5e89;
+      border: 1.5px solid #1a5e89;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #dceaff;
+      transform: scale(0.97);
+    }
+    .table-wrapper {
+      background: white;
+      border-radius: 28px;
+      overflow: auto;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+      border: 1px solid #dce7f5;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 780px;
+    }
+    th {
+      background: #e3effb;
+      color: #1e4462;
+      font-weight: 600;
+      padding: 16px 14px;
+      text-align: left;
+      border-bottom: 2px solid #c4d8ed;
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid #e4eef9;
+      vertical-align: middle;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: #f4faff;
+    }
+    .kasus-badge {
+      display: inline-block;
+      background: #e5effa;
+      padding: 4px 18px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: #1b4c70;
+      white-space: nowrap;
+    }
+    .poin-cell {
+      font-weight: 700;
+      color: #003466;
+    }
+    .aksi-cell i {
+      color: #6f8ba5;
+      margin: 0 6px;
+      cursor: pointer;
+      transition: 0.1s;
+      font-size: 1.1rem;
+    }
+    .aksi-cell i:hover {
+      color: #c0392b;
+      transform: scale(1.2);
+    }
+    .total-poin {
+      margin-top: 22px;
+      background: #dce8f5;
+      border-radius: 60px;
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #b7cee8;
+    }
+    .total-poin span {
+      font-weight: 600;
+      color: #0b3857;
+      font-size: 1.05rem;
+    }
+    .total-poin .angka {
+      background: #0a3450;
+      color: white;
+      padding: 4px 22px;
+      border-radius: 60px;
+      font-size: 1.25rem;
+    }
+    .kosong {
+      text-align: center;
+      color: #647b92;
+      padding: 28px 0;
+      font-style: italic;
+    }
+    .tanggal-cell {
+      font-size: 0.85rem;
+      color: #2a4d6e;
+    }
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .form-area { border-radius: 32px; flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      .poin-badge { border-radius: 32px; flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>
+    <i class="fas fa-clipboard-list"></i> 
+    Rekapan Kasus Siswa
+  </h1>
+  <div class="subtitle">
+    <i class="fas fa-graduation-cap" style="margin-right: 10px;"></i> Poin pelanggaran & rekap otomatis
+  </div>
+
+  <!-- info poin -->
+  <div class="poin-badge">
+    <span><i class="fas fa-clock"></i> Terlambat <strong>25</strong></span>
+    <span><i class="fas fa-user-slash"></i> Alfa <strong>75</strong></span>
+    <span><i class="fas fa-door-open"></i> Cabut <strong>125</strong></span>
+    <span><i class="fas fa-mobile-alt"></i> HP <strong>100</strong></span>
+  </div>
+
+  <!-- form input -->
+  <div class="form-area">
+    <div class="form-group">
+      <label><i class="fas fa-school"></i> Kelas</label>
+      <select id="kelasSelect">
+        <option value="X TKJ1">X TKJ 1</option>
+        <option value="X TKJ2" selected>X TKJ 2</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-user"></i> Nama Siswa</label>
+      <select id="namaSiswaSelect">
+        <!-- diisi oleh JS -->
+      </select>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-tag"></i> Kasus</label>
+      <select id="kasusSelect">
+        <option value="terlambat">Terlambat (25)</option>
+        <option value="alfa">Alfa (75)</option>
+        <option value="cabut">Cabut (125)</option>
+        <option value="hp">Pelanggaran HP (100)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-calendar-alt"></i> Tanggal</label>
+      <input type="date" id="tanggalInput">
+    </div>
+    <button class="btn" id="tambahBtn"><i class="fas fa-plus-circle"></i> Tambah</button>
+    <button class="btn btn-outline" id="resetBtn"><i class="fas fa-trash-alt"></i> Reset</button>
+  </div>
+
+  <!-- tabel rekap -->
+  <div class="table-wrapper">
+    <table id="tabelKasus">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Kelas</th>
+          <th>Nama Siswa</th>
+          <th>Kasus</th>
+          <th>Poin</th>
+          <th>Tanggal</th>
+          <th style="text-align: center;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tbodyKasus">
+        <!-- data dinamis -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- total poin -->
+  <div class="total-poin">
+    <span><i class="fas fa-calculator"></i> Total Poin Keseluruhan</span>
+    <span class="angka" id="totalPoinDisplay">0</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- data siswa per kelas -----
+    const dataSiswa = {
+      "X TKJ1": [
+        "AHMAD PRANOWO","ALYA GUSNI FAUZIYA","ARINA QOIMAH DINIYYAH","Assyafa Ramadhani",
+        "Azahra Aisyah Agustina","AZKIA ALFINA ZAHRA","CINTA KINANTI HARAHAP","DIAVA OKTA FIANI",
+        "ENZELINA PUTRI","EVI ARUM SARI","Evy Angline Sinaga","FARHAN AHMAD FAUZAN",
+        "Gilang Angga Satria","GRAHMA SURYA SAPUTRA","IHSAN ALFANO KHOIRIKA","INDY KARINA PUTRI",
+        "Jhon Pebrianto Binjori","KARIN ASIFA MENTARI PUTRI","KELLISA JASSY YOLANDA","KERIN YULIANA SIBUEA",
+        "LUTHFIYYAH AZ ZAHRA PUTRI DEWANTI","Marito Exlesia Silalahi","MELINDA","MHD RAFA RAMA SYUKRI",
+        "MUHAMMAD AJI SATRIO PERINTIS","Nanda Zaina Jahra","NAZLA BALQIS RAMADHANI","Nila Salsabila",
+        "NUR HAISAH","RAIHAN MAULANA ZEIN","RAIHAN YUSUF TIANTO","Ray Wenly Christian Simanjuntak",
+        "Rini Febriani","SEBASTIAN JULI LAGU AMBARITA","SESILYA BR GINTING MUNTHE","SHEZALUNA",
+        "STANISLAUS CAPTUAN SITONGGOR LAGAN","Teofilus Padang","VITRIA ADYANINGSIH","Waldo Herlino Sihombing"
+      ],
+      "X TKJ2": [
+        "AFIFAH FITIYA INIESTA","ANGGI CAHYANIE PUTRI","AQILAH MELANI PUTRI","Aurelia Rosaliana Masyaniah",
+        "BELLA NADINE PRAMESWARA","CHELLY OLIVIA","CHELSEA AMEILIA SHEERA SIAGIAN","CHRISTIN ELFRISILIA SIALLAGAN",
+        "CLARRISA ANGGELINA BR SEMBIRING","DARA ANGGRAENI","DEA KAELA FEBRIANA","DHEYO ABIGEL SATYA",
+        "Dwi Madina Oktafyani","DZAKII PUTRA YUAFA","ERYNA RAMADHANI","EZY AFRILIANA",
+        "FATHI DHIA ZHAFAR MEICHA","Felix Ivander Aristo","FELYSYA SUSYLAWATY SIMANJUNTAK","GIFTIAN IMANUEL LAOWO",
+        "HAIKAL RADITYANTO","HANY WARDHANY MANALU","HENGKY BAYU APRILLIO","Ivan Adillah Dhuha",
+        "JIHAN SALSABILA","KARUNIA PUTRI SYAHRANI","LAURENCIUS PERNANDES SITOMPUL","Mufti Khotimatul Roufiah",
+        "MUHAMMAD FAKHRI RIZALTA","MUHAMMAD RABBILAL ILHAM","Muhammad Sayyidul Anaam","MUHAMMAD TSABIT AL QADRI",
+        "MULLAH AKHMAD MUSADIK","NAJAH DWIPAYANA","NOVA SALLY HILWANA","OKTA RYAN FADILLAH",
+        "RAFA AKBAR RAMADHAN","RAFAEL TRISTAN LAGANI","RAFQI OKTAVIA","Razita Ramadhani Jigesa Albi",
+        "TEGUH PRASTIA PUTRA","Valentina","Yusuf Febriansyah"
+      ]
+    };
+
+    // ----- konfigurasi poin (ditambah hp) -----
+    const POIN = {
+      terlambat: 25,
+      alfa: 75,
+      cabut: 125,
+      hp: 100
+    };
+
+    // ----- fungsi format tanggal lokal -----
+    function formatTanggal(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    // ----- data kasus awal (dengan tanggal) -----
+    const today = new Date().toISOString().split('T')[0];
+    let dataKasus = [
+      { id: 1, kelas: 'X TKJ2', nama: 'Razita Ramadhani Jigesa Albi', kasus: 'terlambat', poin: POIN.terlambat, tanggal: '2026-08-10' },
+      { id: 2, kelas: 'X TKJ1', nama: 'NAZLA BALQIS RAMADHANI', kasus: 'alfa', poin: POIN.alfa, tanggal: '2026-08-09' },
+      { id: 3, kelas: 'X TKJ2', nama: 'FELYSYA SUSYLAWATY SIMANJUNTAK', kasus: 'cabut', poin: POIN.cabut, tanggal: '2026-08-08' },
+      { id: 4, kelas: 'X TKJ1', nama: 'CINTA KINANTI HARAHAP', kasus: 'hp', poin: POIN.hp, tanggal: '2026-08-07' }
+    ];
+    let idCounter = 5;
+
+    // ----- elemen DOM -----
+    const tbody = document.getElementById('tbodyKasus');
+    const totalPoinSpan = document.getElementById('totalPoinDisplay');
+    const kelasSelect = document.getElementById('kelasSelect');
+    const namaSelect = document.getElementById('namaSiswaSelect');
+    const kasusSelect = document.getElementById('kasusSelect');
+    const tanggalInput = document.getElementById('tanggalInput');
+    const tambahBtn = document.getElementById('tambahBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // set default tanggal = hari ini
+    tanggalInput.value = today;
+
+    // ----- update daftar nama -----
+    function updateNamaSiswa() {
+      const kelas = kelasSelect.value;
+      const daftar = dataSiswa[kelas] || [];
+      namaSelect.innerHTML = '';
+      daftar.forEach(nama => {
+        const opt = document.createElement('option');
+        opt.value = nama;
+        opt.textContent = nama;
+        namaSelect.appendChild(opt);
+      });
+      if (daftar.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '-- tidak ada siswa --';
+        namaSelect.appendChild(opt);
+      }
+    }
+
+    // ----- render -----
+    function render() {
+      const sorted = [...dataKasus].sort((a, b) => a.id - b.id);
+      
+      let html = '';
+      if (sorted.length === 0) {
+        html = `<tr><td colspan="7" class="kosong"><i class="fas fa-inbox" style="margin-right: 8px;"></i> Belum ada data kasus</td></tr>`;
+      } else {
+        sorted.forEach((item, index) => {
+          const kasusLabel = item.kasus.charAt(0).toUpperCase() + item.kasus.slice(1);
+          const iconMap = {
+            terlambat: 'fa-clock',
+            alfa: 'fa-user-slash',
+            cabut: 'fa-door-open',
+            hp: 'fa-mobile-alt'
+          };
+          const icon = iconMap[item.kasus] || 'fa-circle';
+          html += `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${escapeHtml(item.kelas)}</td>
+              <td><strong>${escapeHtml(item.nama)}</strong></td>
+              <td><span class="kasus-badge"><i class="fas ${icon}"></i> ${kasusLabel}</span></td>
+              <td class="poin-cell">${item.poin}</td>
+              <td class="tanggal-cell">${formatTanggal(item.tanggal)}</td>
+              <td class="aksi-cell" style="text-align: center;">
+                <i class="fas fa-trash-alt" data-id="${item.id}" title="Hapus" style="color:#b13e4b;"></i>
+              </td>
+            </tr>
+          `;
+        });
+      }
+      tbody.innerHTML = html;
+
+      const total = dataKasus.reduce((acc, cur) => acc + cur.poin, 0);
+      totalPoinSpan.textContent = total;
+
+      document.querySelectorAll('#tbodyKasus i.fa-trash-alt').forEach(icon => {
+        icon.addEventListener('click', function(e) {
+          const id = parseInt(this.getAttribute('data-id'), 10);
+          hapusKasus(id);
+        });
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ----- tambah kasus -----
+    function tambahKasus() {
+      const kelas = kelasSelect.value;
+      const nama = namaSelect.value;
+      if (!nama) {
+        alert('Pilih nama siswa terlebih dahulu!');
+        return false;
+      }
+      const kasus = kasusSelect.value;
+      const poin = POIN[kasus];
+      if (poin === undefined) {
+        alert('Kasus tidak valid');
+        return false;
+      }
+      let tanggal = tanggalInput.value;
+      if (!tanggal) {
+        tanggal = new Date().toISOString().split('T')[0];
+      }
+
+      dataKasus.push({
+        id: idCounter++,
+        kelas: kelas,
+        nama: nama,
+        kasus: kasus,
+        poin: poin,
+        tanggal: tanggal
+      });
+
+      render();
+      kasusSelect.value = 'terlambat';
+      // tanggal tetap
+      return true;
+    }
+
+    // ----- hapus -----
+    function hapusKasus(id) {
+      if (confirm('Hapus data kasus ini?')) {
+        dataKasus = dataKasus.filter(item => item.id !== id);
+        render();
+      }
+    }
+
+    // ----- reset -----
+    function resetSemua() {
+      if (dataKasus.length === 0) {
+        alert('Data sudah kosong.');
+        return;
+      }
+      if (confirm('Yakin ingin menghapus SEMUA data kasus?')) {
+        dataKasus = [];
+        render();
+      }
+    }
+
+    // ----- event -----
+    kelasSelect.addEventListener('change', updateNamaSiswa);
+
+    tambahBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      tambahKasus();
+    });
+
+    resetBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      resetSemua();
+    });
+
+    // inisialisasi
+    updateNamaSiswa();
+    render();
+  })();
+</script>
+</body>
+</html>
